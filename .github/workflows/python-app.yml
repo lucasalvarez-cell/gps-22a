@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: python:3.12-slim
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instal·lar les dependències
+        run: pip install -r requirements.txt
+
+      - name: Analitzador de codi estàtic (pylint)
+        run: pylint *.py
+
+      - name: Tests i cobertura
+        run: |
+          coverage run test.py
+          coverage report -m
